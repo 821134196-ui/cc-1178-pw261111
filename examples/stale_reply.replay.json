@@ -1,0 +1,95 @@
+{
+  "schema": "natlab.replay/1",
+  "description": "Port recycled under a captive reply; replay the stale packet late.",
+  "pool": {
+    "size": 2,
+    "public_ip": "198.51.100.7",
+    "first_port": 40000
+  },
+  "sync": {
+    "latency": 6.0
+  },
+  "policy": {
+    "kind": "quick",
+    "wire_identifiers": true
+  },
+  "steps": [
+    {
+      "at": 0,
+      "op": "request",
+      "id": "a",
+      "flow": [
+        "192.0.2.20",
+        5555,
+        "203.0.113.90",
+        443
+      ]
+    },
+    {
+      "at": 0,
+      "op": "reply",
+      "id": "a-late",
+      "request": "a",
+      "arrival": 30
+    },
+    {
+      "at": 0,
+      "op": "reply",
+      "id": "a-very-late",
+      "request": "a",
+      "arrival": 90
+    },
+    {
+      "at": 10,
+      "op": "close",
+      "flow": [
+        "192.0.2.20",
+        5555,
+        "203.0.113.90",
+        443
+      ]
+    },
+    {
+      "at": 12,
+      "op": "request",
+      "id": "b",
+      "flow": [
+        "192.0.2.21",
+        5556,
+        "203.0.113.91",
+        443
+      ]
+    },
+    {
+      "at": 12,
+      "op": "reply",
+      "id": "b-reply",
+      "request": "b",
+      "delay": 12
+    },
+    {
+      "at": 50,
+      "op": "close",
+      "flow": [
+        "192.0.2.21",
+        5556,
+        "203.0.113.91",
+        443
+      ]
+    },
+    {
+      "at": 60,
+      "op": "open",
+      "flow": [
+        "192.0.2.22",
+        5557,
+        "203.0.113.92",
+        443
+      ]
+    },
+    {
+      "at": 95,
+      "op": "advance"
+    }
+  ]
+}
